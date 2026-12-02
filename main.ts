@@ -29,6 +29,20 @@
 // crispy leaves" turns the plant's suffering into its own calendar — a
 // joke no other contest could use; and "officially a raisin" is a
 // surprising, visual closer that lands the whole complaint in one word.
+// Revision: the line is now held in a named constant with a 20-word guard
+// above the print, so the brief's cap is enforced by the program itself
+// instead of by counting by hand — word count re-verified at 20 by
+// running the program before committing.
 // Running the program prints that one line, and nothing else.
 
-console.log("You watered me last Tuesday. I have counted every day since in crispy leaves. Today I am officially a raisin.");
+const line =
+  "You watered me last Tuesday. I have counted every day since in crispy leaves. Today I am officially a raisin.";
+
+// Guard: the brief caps the line at 20 words, and this line is written to
+// sit exactly on that cap — fail loudly instead of printing an over-long
+// line if anyone edits the wording later.
+if (line.split(/\s+/).length > 20) {
+  throw new Error("houseplant line exceeds the 20-word cap");
+}
+
+console.log(line);
